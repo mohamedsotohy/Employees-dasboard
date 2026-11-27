@@ -19,23 +19,6 @@ void validateNumber(T& src, T min, T max) {
   std::cin.ignore(SKIPPED_CHARS, '\n');
 }
 
-// void validateName(char* src, int min, int max) {
-//   bool valid;
-//   do {
-//     std::cin >> src;
-//     int size = getLength(src);
-//     valid = (size >= min && size <= max);
-
-//     if (!valid) {
-//       std::cout << "Invalid input. number of characters between " << min
-//                 << " and " << max << ": ";
-//       std::cin.clear();
-//       std::cin.ignore(SKIPPED_CHARS, '\n');
-//     }
-//   } while (!valid);
-//   std::cin.ignore(SKIPPED_CHARS, '\n');
-// }
-
 void validateName(char* src, int min, int max) {
   std::cin.ignore(1, '\n');
   bool valid = false;
@@ -163,6 +146,20 @@ void menu(const char* color, int x, int y, char type) {
     }
 
   } while (byte1 != 'q' && byte1 != 'Q');
+  delete[] dEmpArray;
+}
+
+void extendSize(Employee** empArray, int& currentSize) {
+  Employee* newEmpArr = new Employee[currentSize * 2];
+  Employee* backup = *empArray;
+
+  for (int i = 0; i < currentSize; i++) {
+    newEmpArr[i] = (*empArray)[i];
+  }
+
+  *empArray = newEmpArr;
+  currentSize *= 2;
+  delete[] backup;
 }
 
 int newEmpStatic(Employee* empArray, const int size, int currentIndex) {
@@ -180,17 +177,6 @@ int newEmpStatic(Employee* empArray, const int size, int currentIndex) {
     empArray[currentIndex] = Employee(name, salary);
   }
   return currentIndex;
-}
-
-void extendSize(Employee** empArray, int& currentSize) {
-  Employee* temp = new Employee[currentSize * 2];
-
-  for (int i = 0; i < currentSize; i++) {
-    temp[i] = (*empArray)[i];
-  }
-
-  *empArray = temp;
-  currentSize *= 2;
 }
 
 int newEmpDynamic(Employee** emparray, int currentIndex, int currentSize) {
